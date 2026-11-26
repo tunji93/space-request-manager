@@ -105,9 +105,9 @@ builder.Services.AddScoped<IdentitySeeder>();
 builder.Services.AddScoped<DatabaseSeeder>();
 
 // Application services
-// Application services
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ILocationService, LocationService>();
+builder.Services.AddScoped<ISpaceRequestService, SpaceRequestService>();
 
 var app = builder.Build();
 
