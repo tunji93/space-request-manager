@@ -1,4 +1,5 @@
 using ClinicSpace.Api.Data;
+using ClinicSpace.Api.Data.Seed;
 using ClinicSpace.Api.Models.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -37,6 +38,7 @@ builder.Services
     .AddEntityFrameworkStores<ApplicationDbContext>()
     .AddDefaultTokenProviders();
 
+// Authentication cookie configuration
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.Cookie.Name = "ClinicSpace.Auth";
@@ -67,10 +69,29 @@ builder.Services.ConfigureApplicationCookie(options =>
     };
 });
 
+// Authorisation
 builder.Services.AddAuthorization();
+
+// Database seeding services
+builder.Services.AddScoped<LocationSeeder>();
+builder.Services.AddScoped<IdentitySeeder>();
+builder.Services.AddScoped<DatabaseSeeder>();
 
 var app = builder.Build();
 
+// Initialise the development database
+if (app.Environment.IsDevelopment())
+{
+    await using var scope =
+        app.Services.CreateAsyncScope();
+
+    var databaseSeeder = scope.ServiceProvider
+        .GetRequiredService<DatabaseSeeder>();
+
+    await databaseSeeder.SeedAsync();
+}
+
+// Environment-specific configuration
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
@@ -80,9 +101,12 @@ else
     app.UseHttpsRedirection();
 }
 
+// Authentication and authorisation middleware
 app.UseAuthentication();
 app.UseAuthorization();
 
+// Map API endpoints
 app.MapControllers();
 
+// Start the application
 app.Run();
