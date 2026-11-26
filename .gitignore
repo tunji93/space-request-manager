@@ -3,8 +3,10 @@
 ##
 ## Get latest from `dotnet new gitignore`
 
-# dotenv files
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
 
 # User-specific files
 *.rsuser
@@ -480,3 +482,34 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# SQLite database files
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# React / Vite build output
+dist/
+dist-ssr/
+.vite/
+*.local
+
+# Frontend test coverage
+coverage/
+
+# Playwright test artifacts
+playwright-report/
+playwright/.cache/
+playwright/.auth/
+
+# Local application secrets
+appsettings.Local.json
+
+# Local email notification output
+email-outbox/
+
+# Original assessment data (local only)
+/private-data/
