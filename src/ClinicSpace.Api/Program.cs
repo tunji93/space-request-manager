@@ -1,13 +1,22 @@
 using ClinicSpace.Api.Data;
 using ClinicSpace.Api.Data.Seed;
 using ClinicSpace.Api.Models.Entities;
+using ClinicSpace.Api.Services;
+using ClinicSpace.Api.Services.Interfaces;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Controllers and API documentation
-builder.Services.AddControllers();
+// Controllers and global CSRF validation
+builder.Services.AddControllersWithViews(options =>
+{
+    options.Filters.Add(
+        new AutoValidateAntiforgeryTokenAttribute());
+});
+
+// API documentation
 builder.Services.AddOpenApi();
 
 // Database configuration
@@ -25,12 +34,14 @@ builder.Services
     {
         options.User.RequireUniqueEmail = true;
 
+        // Password policy
         options.Password.RequiredLength = 8;
         options.Password.RequireDigit = true;
         options.Password.RequireLowercase = true;
         options.Password.RequireUppercase = true;
         options.Password.RequireNonAlphanumeric = true;
 
+        // Account lockout policy
         options.Lockout.MaxFailedAccessAttempts = 5;
         options.Lockout.DefaultLockoutTimeSpan =
             TimeSpan.FromMinutes(15);
@@ -52,6 +63,7 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.ExpireTimeSpan = TimeSpan.FromHours(8);
     options.SlidingExpiration = true;
 
+    // Return 401 instead of redirecting to a login page
     options.Events.OnRedirectToLogin = context =>
     {
         context.Response.StatusCode =
@@ -60,6 +72,7 @@ builder.Services.ConfigureApplicationCookie(options =>
         return Task.CompletedTask;
     };
 
+    // Return 403 instead of redirecting to an access denied page
     options.Events.OnRedirectToAccessDenied = context =>
     {
         context.Response.StatusCode =
@@ -72,10 +85,27 @@ builder.Services.ConfigureApplicationCookie(options =>
 // Authorisation
 builder.Services.AddAuthorization();
 
+// CSRF protection
+builder.Services.AddAntiforgery(options =>
+{
+    options.HeaderName = "X-CSRF-TOKEN";
+
+    options.Cookie.Name = "ClinicSpace.Antiforgery";
+    options.Cookie.HttpOnly = true;
+    options.Cookie.SameSite = SameSiteMode.Strict;
+
+    options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
+        ? CookieSecurePolicy.SameAsRequest
+        : CookieSecurePolicy.Always;
+});
+
 // Database seeding services
 builder.Services.AddScoped<LocationSeeder>();
 builder.Services.AddScoped<IdentitySeeder>();
 builder.Services.AddScoped<DatabaseSeeder>();
+
+// Application services
+builder.Services.AddScoped<IAuthService, AuthService>();
 
 var app = builder.Build();
 
