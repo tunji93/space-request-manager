@@ -6,6 +6,7 @@ using ClinicSpace.Api.Services.Interfaces;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using ClinicSpace.Api.Options;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -108,6 +109,15 @@ builder.Services.AddScoped<DatabaseSeeder>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ILocationService, LocationService>();
 builder.Services.AddScoped<ISpaceRequestService, SpaceRequestService>();
+
+builder.Services.Configure<EmailOptions>(
+    builder.Configuration.GetSection(EmailOptions.SectionName));
+
+builder.Services.AddScoped<IEmailService, FileEmailService>();
+
+builder.Services.AddScoped<
+    IAdminRequestService,
+    AdminRequestService>();
 
 var app = builder.Build();
 

@@ -5,6 +5,8 @@ using ClinicSpace.Api.Models.Entities;
 using ClinicSpace.Api.Models.Enums;
 using ClinicSpace.Api.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using ClinicSpace.Api.Mappings;
+
 
 namespace ClinicSpace.Api.Services;
 
@@ -104,10 +106,11 @@ public sealed class SpaceRequestService : ISpaceRequestService
             RegionName = request.RegionName,
             SiteName = request.SiteName,
             BuildingName = request.BuildingName,
-            StartDateTime = ToUtcOffset(request.StartDateTime),
-            EndDateTime = ToUtcOffset(request.EndDateTime),
+            StartDateTime = SpaceRequestMapper.ToUtcOffset(request.StartDateTime),
+            EndDateTime = SpaceRequestMapper.ToUtcOffset(request.EndDateTime),
+            CreatedAt = SpaceRequestMapper.ToUtcOffset(request.CreatedAt),
             Status = request.Status.ToString(),
-            CreatedAt = ToUtcOffset(request.CreatedAt)
+
         }).ToList();
     }
 
@@ -131,7 +134,7 @@ public sealed class SpaceRequestService : ISpaceRequestService
 
         return request is null
             ? null
-            : MapToDetailsDto(request);
+            : SpaceRequestMapper.ToDetailsDto(request);
     }
 
     private async Task ValidateRequestAsync(
