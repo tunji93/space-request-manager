@@ -1,4 +1,3 @@
-
 using ClinicSpace.Api.Data;
 using ClinicSpace.Api.Data.Seed;
 using ClinicSpace.Api.Models.Entities;
@@ -17,6 +16,9 @@ builder.Services.AddControllersWithViews(options =>
     options.Filters.Add(
         new AutoValidateAntiforgeryTokenAttribute());
 });
+
+// Standardised API error responses
+builder.Services.AddProblemDetails();
 
 // API documentation
 builder.Services.AddOpenApi();
@@ -121,6 +123,9 @@ builder.Services.AddScoped<
     AdminRequestService>();
 
 var app = builder.Build();
+
+// Handle unexpected request-processing exceptions
+app.UseExceptionHandler();
 
 // Initialise the development database
 if (app.Environment.IsDevelopment())

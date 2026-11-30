@@ -11,6 +11,9 @@ namespace ClinicSpace.Api.Controllers;
 [ApiController]
 [Route("api/requests")]
 [Authorize(Roles = ApplicationRoles.Requester)]
+[ResponseCache(
+    NoStore = true,
+    Location = ResponseCacheLocation.None)]
 public sealed class SpaceRequestsController : ControllerBase
 {
     private readonly ISpaceRequestService _spaceRequestService;

@@ -1,4 +1,3 @@
-
 using System.Net.Http.Json;
 using ClinicSpace.Api.DTOs.Auth;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -10,7 +9,7 @@ public static class TestAuthClient
     private const string CsrfHeaderName = "X-CSRF-TOKEN";
 
     public static HttpClient CreateAnonymousClient(
-        ClinicSpaceWebApplicationFactory factory)
+        WebApplicationFactory<Program> factory)
     {
         return factory.CreateClient(
             new WebApplicationFactoryClientOptions
@@ -23,7 +22,7 @@ public static class TestAuthClient
 
     public static async Task<HttpClient>
         CreateAuthenticatedClientAsync(
-            ClinicSpaceWebApplicationFactory factory,
+            WebApplicationFactory<Program> factory,
             string email,
             string password = TestData.Password)
     {
