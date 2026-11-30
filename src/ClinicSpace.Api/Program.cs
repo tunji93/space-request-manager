@@ -1,3 +1,4 @@
+
 using ClinicSpace.Api.Data;
 using ClinicSpace.Api.Data.Seed;
 using ClinicSpace.Api.Models.Entities;
@@ -152,3 +153,8 @@ app.MapControllers();
 
 // Start the application
 app.Run();
+
+// Expose the application entry point for integration testing
+public partial class Program
+{
+}
