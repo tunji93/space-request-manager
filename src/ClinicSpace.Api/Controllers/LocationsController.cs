@@ -1,4 +1,5 @@
 using ClinicSpace.Api.DTOs.Locations;
+using ClinicSpace.Api.Models.Constants;
 using ClinicSpace.Api.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -7,7 +8,9 @@ namespace ClinicSpace.Api.Controllers;
 
 [ApiController]
 [Route("api/locations")]
-[Authorize]
+[Authorize(
+    Roles = ApplicationRoles.Admin + "," +
+            ApplicationRoles.Requester)]
 public sealed class LocationsController : ControllerBase
 {
     private readonly ILocationService _locationService;

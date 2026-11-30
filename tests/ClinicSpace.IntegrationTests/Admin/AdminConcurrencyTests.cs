@@ -83,16 +83,15 @@ public sealed class AdminConcurrencyTests : IAsyncLifetime
 
         // Exactly one operation must succeed.
         var successfulResponse = Assert.Single(
-            responses.Where(
-                response =>
-                    response.StatusCode == HttpStatusCode.OK));
+            responses,
+            response =>
+                response.StatusCode == HttpStatusCode.OK);
 
         // Exactly one operation must be rejected.
         Assert.Single(
-            responses.Where(
-                response =>
-                    response.StatusCode ==
-                    HttpStatusCode.Conflict));
+            responses,
+            response =>
+                response.StatusCode == HttpStatusCode.Conflict);
 
         var winningDecision =
             firstResponse.StatusCode == HttpStatusCode.OK
