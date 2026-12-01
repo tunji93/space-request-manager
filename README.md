@@ -17,14 +17,7 @@ ClinicSpace enables staff to request clinical spaces and administrators to revie
 - View request details and track the current status.
 
 ### Administrator
-## Technical Documentation
 
-Further information about the application design and implementation is available in:
-
-- [Software Architecture](docs/architecture.md)
-- [Database Design](docs/database-design.md)
-- [API Design](docs/api-design.md)
-- [Security Review](docs/security/security-review.md)
 - Sign in using an administrator account.
 - View, search and filter all submitted requests.
 - Review booking details and requester information.
@@ -91,6 +84,15 @@ Entity Framework Core / Identity
 Business logic is separated from HTTP handling to improve maintainability and testability.
 
 The application uses dependency injection to manage service dependencies and support isolated testing.
+
+### Technical Documentation
+
+Further information about the application design and implementation is available in:
+
+- [Software Architecture](docs/architecture.md)
+- [Database Design](docs/database-design.md)
+- [API Design](docs/api-design.md)
+- [Security Review](docs/security/security-review.md)
 
 ## 4. Repository Structure
 
