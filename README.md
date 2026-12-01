@@ -162,8 +162,8 @@ All commands should be executed from the repository root unless otherwise stated
 Clone the repository and navigate into the cloned directory.
 
 ```bash
-git clone https://github.com/tunji93/mpft-clinic-space-v2.git
-cd mpft-clinic-space-v2
+git clone https://github.com/tunji93/space-request-manager.git
+cd space-request-manager
 ```
 The repository is private. Access must be granted before cloning.
 
@@ -736,13 +736,7 @@ No external email delivery service is required.
 
 ## 20. AI Usage
 
-AI was used as a development assistant to explore technical
-approaches, generate implementation suggestions and troubleshoot
-issues encountered during development.
-
-Its output was evaluated against the project requirements, refined
-where necessary and validated through automated tests and manual
-testing.
+AI was used as a development assistant to explore technical approaches, generate implementation suggestions, troubleshoot issues encountered during development, and assist with structuring and formatting the project documentation. Its output was evaluated against the project requirements, reviewed and refined where necessary, with implementation changes validated through automated tests and manual testing.
 
 ## 21. Assessment Scope
 
