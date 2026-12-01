@@ -6,62 +6,56 @@ ClinicSpace enables staff to request clinical spaces and administrators to revie
 
 The GitHub repository is named `space-request-manager`, while the application is named ClinicSpace.
 
-## Quick Start
+## 1. Getting Started
 
 ### Prerequisites
 
-- .NET 10 SDK
-- Node.js 22.12 or later
-- Git
+- [.NET 10 SDK](https://dotnet.microsoft.com/download)
+- [Node.js](https://nodejs.org/) 22.12 or later (including npm)
+- [Git](https://git-scm.com/downloads)
 
-Python, Docker and a separate database server are not required.
+No Python, Docker, separate database server or manual data import is required.
 
-### 1. Clone and install dependencies
+### Step 1 — Clone and install dependencies
 
 ```bash
 git clone https://github.com/tunji93/space-request-manager.git
 cd space-request-manager
-
 dotnet restore ClinicSpace.sln
 npm --prefix src/ClinicSpace.Web ci
 ```
 
-### 2. Start the backend
+**Windows PowerShell:** If the execution policy prevents `npm` from running, use `npm.cmd` instead of `npm` in all commands in this README. No execution policy changes are required.
+
+### Step 2 — Start the backend
 
 ```bash
 dotnet run --project src/ClinicSpace.Api
 ```
 
-The SQLite database is automatically created, migrated and populated with the supplied demonstration users, roles and location hierarchy.
+The backend runs at http://localhost:5000. The SQLite database is automatically created, migrated and populated with the supplied assessment data. The backend health endpoint is available at http://localhost:5000/api/health.
 
-### 3. Start the frontend
+### Step 3 — Start the frontend
 
-Open a separate terminal from the repository root:
+Open a second terminal in the repository root and run:
 
 ```bash
 npm --prefix src/ClinicSpace.Web run dev
 ```
 
-Open http://localhost:5173 in your browser.
+Open **http://localhost:5173** in your browser. Keep both terminals running.
 
-The backend API runs at http://localhost:5000.
+### Step 4 — Sign in
 
-### 4. Demonstration accounts
+The supplied assessment users and roles are automatically populated during database initialisation. Please use the login credentials provided in the original assessment data workbook to sign in as a requester or administrator.
 
-| Role | Email |
-|---|---|
-| Requester | riley.green@example.nhs.uk |
-| Administrator | pat.jones@example.nhs.uk |
+### Troubleshooting
 
-Use the corresponding demonstration passwords in `src/ClinicSpace.Api/Data/Seed/Files/users.json`.
+- If a seed file is reported missing, ensure the repository is up to date (`git pull origin main`) and that no local configuration override points to the old private seed path. Both seed files are bundled under `src/ClinicSpace.Api/Data/Seed/Files/`.
+- If port 5000 or 5173 is occupied, stop the conflicting process before starting the application. On macOS, AirPlay Receiver may occupy port 5000.
 
-### Assessment data
 
-The supplied assessment dataset was reviewed and determined to contain dummy data for demonstration purposes. The extracted user and location data is bundled with the application to simplify assessment and ensure reproducible local setup.
-
-The original Excel workbook remains excluded from version control. The bundled demonstration accounts are intended for local development and assessment only and must not be used in production.
-
-## 1. Features
+## 2. Features
 
 ### Requester
 
@@ -95,8 +89,7 @@ The original Excel workbook remains excluded from version control. The bundled d
 - Responsive user interface.
 - Automated testing and continuous integration configuration.
 
-## 2. Technology Stack
-
+## 3. Technology Stack
 | Layer | Technology |
 |---|---|
 | Frontend | React, TypeScript, Vite |
@@ -115,7 +108,7 @@ The original Excel workbook remains excluded from version control. The bundled d
 | Continuous integration | GitHub Actions |
 | Version control | Git |
 
-## 3. Architecture
+## 4. Architecture
 
 The application follows a layered architecture with a separate React frontend and ASP.NET Core backend.
 
@@ -151,7 +144,7 @@ Further information about the application design and implementation is available
 - [API Design](docs/api-design.md)
 - [Security Review](docs/security/security-review.md)
 
-## 4. Repository Structure
+## 5. Repository Structure
 
 ```text
 .
@@ -174,184 +167,11 @@ Further information about the application design and implementation is available
 └── README.md
 ```
 
-The bundled `locations.json` and `users.json` seed files are located in `src/ClinicSpace.Api/Data/Seed/Files/`. An optional local `private-data/` directory is excluded from version control and is used for original workbook conversion and private runtime files.
-
-## 5. Prerequisites
-
-Install the following tools before running the application:
-
-| Tool | Required version |
-|---|---|
-| .NET SDK | 10.0 |
-| Node.js | 22 LTS, version 22.12 or later |
-| npm | Compatible with the installed Node.js version |
-| Python (optional data conversion only) | 3.12 recommended |
-| Git | Recent supported version |
-
-Official installation resources:
-
-- [.NET SDK](https://dotnet.microsoft.com/download)
-- [Node.js](https://nodejs.org/)
-- [Python](https://www.python.org/downloads/)
-- [Git](https://git-scm.com/downloads)
-
-Verify the installed tools:
-
-```bash
-dotnet --version
-node --version
-npm --version
-git --version
-```
-
-If performing optional workbook conversion, use `python3 --version` on macOS or `py --version` on Windows.
-
-The application does not require Docker, a separately installed database server or an SMTP server.
-
-The development environment used for this assessment was macOS on Apple Silicon. Windows setup instructions are also provided, although they have not been independently verified on a Windows machine.
-
-## 6. Local Setup
-
-All commands should be executed from the repository root unless otherwise stated.
-
-### 6.1 Clone the repository
-
-Clone the repository and navigate into the cloned directory.
-
-```bash
-git clone https://github.com/tunji93/space-request-manager.git
-cd space-request-manager
-```
-
-### 6.2 Prepare the supplied assessment data (optional)
-
-The application includes seed files derived from the supplied assessment workbook. Normal installation does not require the original workbook or Python. Skip to Section 6.5 unless you need to regenerate the seed data.
-
-The original workbook and privately generated user files are excluded from version control. The bundled demonstration user file is provided separately for local assessment.
-
-#### macOS or Linux
-
-```bash
-mkdir -p private-data
-```
-
-#### Windows PowerShell
-
-```powershell
-New-Item -ItemType Directory -Force private-data
-```
-
-Copy the original assessment Excel workbook into the `private-data` directory and rename it to:
-
-```text
-private-data/assessment-data.xlsx
-```
-
-The workbook should retain its original `Buildings` and `Users` worksheets and column order.
-
-### 6.3 Install the data conversion dependency (optional)
-
-#### macOS or Linux
-
-```bash
-python3 -m venv private-data/.venv
-
-private-data/.venv/bin/python -m pip install \
-  -r scripts/requirements.txt
-```
-
-#### Windows PowerShell
-
-```powershell
-py -3.12 -m venv private-data/.venv
-
-.\private-data\.venv\Scripts\python.exe -m pip install -r scripts/requirements.txt
-```
-
-If using another compatible Python version on Windows, adjust the version selector accordingly.
-
-The conversion script uses `openpyxl`, pinned to version 3.1.5.
-
-### 6.4 Generate the seed files (optional)
-
-#### macOS or Linux
-
-```bash
-private-data/.venv/bin/python scripts/convert_seed_data.py
-```
-
-#### Windows PowerShell
-
-```powershell
-.\private-data\.venv\Scripts\python.exe scripts/convert_seed_data.py
-```
-
-Expected output:
-
-```text
-Regions: 11
-Sites: 22
-Buildings: 44
-Users: 14
-Administrators: 4
-Requesters: 10
-```
-
-The script generates:
-
-```text
-src/ClinicSpace.Api/Data/Seed/Files/locations.json
-private-data/users.json
-```
-
-The conversion script regenerates the tracked location file and writes the generated user file to the ignored `private-data/` directory.
-
-Normal Development startup uses the bundled demonstration user file.
-
-To use a privately generated user file instead, override the configuration when starting the backend.
-
-macOS or Linux:
-
-```bash
-SeedData__UsersFilePath="../../private-data/users.json" dotnet run --project src/ClinicSpace.Api
-```
-
-Windows PowerShell:
-
-```powershell
-$env:SeedData__UsersFilePath = "../../private-data/users.json"
-dotnet run --project src/ClinicSpace.Api
-```
-
-The override does not reset passwords for existing database accounts.
-
-No additional demonstration accounts or booking records are introduced during application initialisation.
-
-### 6.5 Restore backend dependencies
-
-```bash
-dotnet restore ClinicSpace.sln
-```
-
-Restore the local Entity Framework Core command-line tool:
-
-```bash
-dotnet tool restore
-```
-
-### 6.6 Install frontend dependencies
-
-```bash
-npm --prefix src/ClinicSpace.Web ci
-```
-
-This installs frontend dependencies using the committed package lock file.
-
-## 7. Database Initialisation
+## 6. Database Initialisation
 
 SQLite was selected to simplify local installation and assessment evaluation.
 
-When the backend starts in the Development environment, it uses the bundled seed files by default and automatically:
+When the backend starts in the Development environment, it automatically:
 
 1. Checks that the required seed files exist.
 2. Applies pending Entity Framework Core migrations.
@@ -370,76 +190,15 @@ The seeding process is repeatable. Restarting the application with the same data
 
 Existing user passwords are not reset by subsequent seeding. The seeding process is intended for the fixed assessment dataset rather than ongoing identity synchronisation.
 
-### Manual migrations
+The bundled seed files contain 11 regions, 22 sites, 44 buildings and 14 demonstration accounts (4 administrators and 10 requesters). No booking records are seeded. The original workbook is not required at runtime. Automatic initialisation is restricted to Development; bundled demonstration accounts must not be used in production.
 
-Automatic migrations are sufficient for normal local setup. If required, migrations can also be applied manually:
-
-```bash
-dotnet ef database update --project src/ClinicSpace.Api --startup-project src/ClinicSpace.Api
-```
-
-## 8. Running the Application
-
-Two terminal windows are required.
-
-### Terminal 1 — Backend
-
-```bash
-dotnet run --project src/ClinicSpace.Api
-```
-
-The backend should listen at:
-
-```text
-http://localhost:5000
-```
-
-Verify that the backend is running by opening:
-
-http://localhost:5000/api/health
-
-Expected response:
-
-```json
-{
-  "status": "healthy",
-  "service": "ClinicSpace.Api"
-}
-```
-
-### Terminal 2 — Frontend
-
-```bash
-npm --prefix src/ClinicSpace.Web run dev
-```
-
-Open the application in a browser:
-
-http://localhost:5173
-
-The Vite development server proxies `/api` requests to the backend on port 5000.
-
-Both servers must remain running while using the application.
-
-### Troubleshooting
-
-| Issue | Resolution |
-|---|---|
-| User seed file not found | Verify that the bundled `Data/Seed/Files/users.json` exists and check any custom seed path configuration. |
-| Python module not found during optional conversion | Install the dependencies using the virtual environment's Python executable. |
-| Port 5000 already in use | Identify the process occupying port 5000. On macOS, AirPlay Receiver may reserve this port. Temporarily disable AirPlay Receiver in System Settings or configure an alternative backend port and update the Vite proxy accordingly. |
-| Port 5173 already in use | Stop the existing frontend development server or other conflicting process. |
-| Frontend cannot connect to the API | Verify that the backend is running on port 5000. |
-| Unable to sign in | Check the bundled demonstration credentials and confirm that database seeding completed successfully. |
-
-## 9. Authentication and Authorisation
+## 7. Authentication and Authorisation
 
 Authentication is implemented using ASP.NET Core Identity and HTTP-only authentication cookies.
 
-Use the demonstration email addresses and passwords in `src/ClinicSpace.Api/Data/Seed/Files/users.json`.
+Use the email addresses and passwords supplied in the original assessment workbook.
 
-Demonstration passwords are provided in the bundled user seed file rather than reproduced in this README. Passwords are securely hashed by ASP.NET Core Identity when stored in the database.
-
+Passwords are not reproduced in this README. The supplied disposable demonstration credentials are bundled in the seed data for local assessment only; ASP.NET Core Identity hashes passwords before storing them in the database.
 | Role | Permissions |
 |---|---|
 | Requester | Create requests and view their own requests. |
@@ -456,6 +215,7 @@ For a production NHS deployment, integration with an approved organisational ide
 ### Session Management
 
 Authentication is managed using ASP.NET Core Identity cookies
+
 with the following configuration:
 
 - Authentication ticket lifetime: 8 hours.
@@ -466,10 +226,12 @@ with the following configuration:
 - Secure cookies: enforced outside the development environment.
 
 Sliding expiration allows the authentication session to be renewed
+
 during continued authenticated activity. Expired sessions require
+
 the user to authenticate again.
 
-## 10. Application Workflows
+## 8. Application Workflows
 
 ### Requester workflow
 
@@ -510,7 +272,7 @@ Accepted and rejected requests are treated as final decisions.
 
 Optimistic concurrency control prevents two administrators from successfully processing the same submitted request concurrently.
 
-## 11. Validation and Business Rules
+## 9. Validation and Business Rules
 
 The application implements validation on both the frontend and backend.
 
@@ -530,7 +292,7 @@ Key rules include:
 
 Booking dates are interpreted using UK local time and stored in UTC. The frontend handles ambiguous or invalid local times associated with daylight saving transitions.
 
-## 12. Simulated Email Notifications
+## 10. Simulated Email Notifications
 
 Email notifications are simulated using a file-based email service.
 
@@ -558,7 +320,7 @@ If notification generation fails after the decision has been saved, the decision
 
 A production implementation would require an approved email delivery service and a durable notification retry mechanism.
 
-## 13. Automated Testing
+## 11. Automated Testing
 
 The application includes backend unit tests, backend integration tests and frontend automated tests.
 
@@ -600,7 +362,6 @@ npm --prefix src/ClinicSpace.Web run build
 ### Verified test results
 
 The local regression run completed on 1 December 2026 with the following results:
-
 | Test category | Passed | Failed |
 |---|---:|---:|
 | Backend unit tests | 19 | 0 |
@@ -612,7 +373,7 @@ Automated coverage includes authentication, authorisation, request ownership, va
 
 Passing these tests provides evidence of the implemented behaviours but does not guarantee the absence of defects.
 
-## 14. Manual Testing
+## 12. Manual Testing
 
 Manual testing documentation is available for the main application workflows:
 
@@ -626,28 +387,13 @@ Manual testing complements automated testing by exercising application behaviour
 
 ### Fresh Installation Verification
 
-On 1 December 2026, the application was installed and tested from a clean repository clone on macOS (Apple Silicon).
+On 1 December 2026, a clean clone on macOS (Apple Silicon) was used to verify dependency installation, automatic migration and seeding, database integrity, authentication, request creation, administrator acceptance, notification generation and requester visibility of the decision. All 10 end-to-end smoke tests passed.
 
-The verification covered:
+After bundling the demonstration data, a further clean clone on macOS verified installation and startup without Python or the original workbook, including requester and administrator sign-in and access to their respective workflows. All nine smoke checks passed.
 
-- Backend and frontend dependency installation.
-- Assessment workbook conversion.
-- Automatic database migration and seeding.
-- Database integrity and foreign key validation.
-- Backend health and OpenAPI endpoint availability.
-- Frontend startup and role-based authentication.
-- Request creation, retrieval and administrator acceptance.
-- Simulated email notification generation.
-- Requester visibility of the administrator's decision.
-- Repository cleanliness and exclusion of sensitive runtime files.
+The application was also successfully started on Windows during a separate manual check. The full macOS smoke-test suite was not repeated on Windows, and the exact configuration changes used during Windows troubleshooting were not independently verified.
 
-All 10 manually executed end-to-end smoke tests passed.
-
-The installation was completed without relying on an existing database or previously installed project dependencies.
-
-Windows installation has not been independently verified.
-
-## 15. Continuous Integration
+## 13. Continuous Integration
 
 A GitHub Actions workflow is configured at:
 
@@ -661,21 +407,9 @@ The backend job restores dependencies, builds the solution and runs automated te
 
 The frontend job installs dependencies, runs lint checks, executes automated tests and builds the application.
 
-The equivalent commands have been successfully executed locally.
+Both GitHub Actions jobs completed successfully on 1 December 2026, including the run following the bundled demonstration data change ([run 46723572278](https://github.com/tunji93/space-request-manager/actions/runs/46723572278)).
 
-The GitHub Actions workflow was successfully verified on 1 December 2026 using a GitHub-hosted Linux runner.
-
-- Backend unit tests: 19/19 passed.
-- Backend integration tests: 173/173 passed.
-- Frontend tests: 339/339 passed across 14 test files.
-- Backend build, frontend linting and production build completed successfully.
-- Total automated tests: 531 passed, 0 failed.
-
-The initial workflow completed in 2 minutes and 13 seconds.
-
-Non-blocking warnings were observed relating to the GitHub Actions Node.js runtime deprecation and ASP.NET Core Data Protection key encryption in the testing environment. These should be addressed as part of future CI maintenance and production security configuration.
-
-## 16. Security Considerations
+## 14. Security Considerations
 
 The application implements the following security controls:
 
@@ -690,10 +424,9 @@ The application implements the following security controls:
 - Parameterised database access through Entity Framework Core.
 - Cache restrictions on sensitive API responses.
 - Centralised exception handling.
-- Exclusion of private data files and local databases from version control.
-- A configuration safeguard restricting the bundled demonstration user file to the Development environment.
+- Exclusion of the original workbook, private generated files, local databases and notification output from version control.
 
-The original assessment workbook, privately generated user files, local database and simulated email outbox are excluded from version control. The bundled demonstration user file intentionally contains plaintext demonstration passwords to support reproducible assessment setup. Account passwords are hashed by ASP.NET Core Identity when stored in the database. These demonstration credentials must never be reused in production.
+The original assessment workbook, private generated credentials, local database and simulated email outbox are excluded from version control. The bundled disposable demonstration credentials are an intentional exception for reproducible local assessment and must not be used in production.
 
 The application uses HTTP for local development. A production deployment would require HTTPS and appropriate infrastructure security controls.
 
@@ -701,7 +434,7 @@ Further information is available in the [Security Review](docs/security/security
 
 The security review is proportionate to the practical assessment and does not represent a formal penetration test or production security certification.
 
-## 17. Design Decisions and Trade-offs
+## 15. Design Decisions and Trade-offs
 
 ### SQLite instead of SQL Server
 
@@ -739,16 +472,18 @@ TanStack Query manages API fetching, caching, invalidation and mutation state, r
 
 Business pages are loaded on demand to reduce the initial JavaScript bundle size. The production build output showed a reduction in the main bundle size following this change.
 
-
-## 18. Assumptions and Known Limitations
+## 16. Assumptions and Known Limitations
 
 The following assumptions and scope decisions were made for this assessment:
 
-- The supplied workbook is the original source of the bundled demonstration users and locations.
+- The supplied workbook is the source of application users and locations.
 - Each supplied user has an administrator or requester role.
 - Bookings are associated with buildings rather than individual clinical rooms.
 - Requests represent booking requests rather than guaranteed room reservations.
-- Overlapping booking requests are permitted.
+- Overlapping booking requests are permitted because a building may contain multiple clinical spaces.
+- Cost codes represent financial or departmental budget allocations rather than unique booking identifiers. Multiple requests may share the same cost code.
+- Each request is an independent submission with a unique system-generated ID. Identical request details are permitted because no duplicate-request restriction has been defined. The frontend guards against accidental repeated submission while a request is in progress, but backend duplicate detection and idempotency are not implemented.
+- The colour palette was inspired by the NHS website to provide a familiar visual experience for NHS staff. The interface was designed specifically for ClinicSpace and is not a clone of an existing NHS website or application. This does not imply formal NHS Design System compliance or branding approval.
 - Accepted and rejected decisions are final.
 - Request editing and cancellation are outside the implemented scope.
 - Terms and conditions are represented by assessment placeholder content.
@@ -761,6 +496,7 @@ Potential production improvements include:
 - Microsoft Entra ID integration.
 - An approved production relational database.
 - Room-level availability and conflict detection.
+- Backend idempotency and duplicate-request detection, subject to agreed business rules.
 - Durable notification processing and retries.
 - Centralised monitoring and structured operational alerting.
 - Automated browser-based end-to-end tests.
@@ -771,30 +507,36 @@ Potential production improvements include:
 ### Pagination and Scalability
 
 Request lists currently retrieve all relevant records and perform
+
 filtering and sorting on the client side. This is proportionate
+
 to the scope and expected data volume of the assessment.
 
 For a production environment with larger datasets, server-side
+
 pagination, filtering and sorting would be introduced to reduce
+
 database, network and browser workload.
 
 ### Session Lifetime
 
 The application uses an eight-hour authentication ticket lifetime
+
 with sliding expiration. An absolute maximum session lifetime
+
 has not been implemented.
 
 For production use, shorter inactivity timeouts, absolute session
+
 limits and centralised session management should be considered
+
 in accordance with the Trust's security policies.
 
-
-
-## 19. Screenshots
+## 17. Screenshots
 
 The following screenshots demonstrate the main requester and
-administrator workflows using the supplied assessment data.
 
+administrator workflows using the supplied assessment data.
 | Screenshot | Description |
 |---|---|
 | [Login](screenshots/01-login.png) | Staff authentication |
@@ -808,13 +550,14 @@ administrator workflows using the supplied assessment data.
 | [Email notifications](screenshots/09-email-notification.png) | Generated acceptance and rejection notifications |
 
 Email notifications are simulated using local text files.
+
 No external email delivery service is required.
 
-## 20. AI Usage
+## 18. AI Usage
 
 AI was used as a development assistant to explore technical approaches, generate implementation suggestions, troubleshoot issues encountered during development, and assist with structuring and formatting the project documentation. Its output was evaluated against the project requirements, reviewed and refined where necessary, with implementation changes validated through automated tests and manual testing.
 
-## 21. Assessment Scope
+## 19. Assessment Scope
 
 ClinicSpace is a practical assessment implementation intended to demonstrate full-stack application development, maintainable software design, secure coding practices, testing and technical documentation.
 
