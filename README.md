@@ -548,6 +548,29 @@ Manual testing documentation is available for the main application workflows:
 
 Manual testing complements automated testing by exercising application behaviour through the browser.
 
+### Fresh Installation Verification
+
+On 1 December 2026, the application was installed and tested from a clean repository clone on macOS (Apple Silicon).
+
+The verification covered:
+
+- Backend and frontend dependency installation.
+- Assessment workbook conversion.
+- Automatic database migration and seeding.
+- Database integrity and foreign key validation.
+- Backend health and OpenAPI endpoint availability.
+- Frontend startup and role-based authentication.
+- Request creation, retrieval and administrator acceptance.
+- Simulated email notification generation.
+- Requester visibility of the administrator's decision.
+- Repository cleanliness and exclusion of sensitive runtime files.
+
+All 10 end-to-end smoke tests passed, satisfying 81 acceptance criteria.
+
+The installation was completed without relying on an existing database or previously installed project dependencies.
+
+Windows installation has not been independently verified.
+
 ## 15. Continuous Integration
 
 A GitHub Actions workflow is configured at:
