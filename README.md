@@ -680,7 +680,23 @@ in accordance with the Trust's security policies.
 
 ## 19. Screenshots
 
-Application screenshots will be included in the `screenshots/` directory as part of the assessment submission.
+The following screenshots demonstrate the main requester and
+administrator workflows using the supplied assessment data.
+
+| Screenshot | Description |
+|---|---|
+| [Login](screenshots/01-login.png) | Staff authentication |
+| [Create request](screenshots/02-create-request.png) | Completed clinical space booking form |
+| [My Requests](screenshots/03-my-requests.png) | Requester dashboard and request statuses |
+| [Request details](screenshots/04-request-details.png) | Submitted booking information |
+| [Manage Requests](screenshots/05-admin-manage-requests.png) | Administrator dashboard |
+| [Review request](screenshots/06-admin-review-request.png) | Administrator decision controls |
+| [Accepted request](screenshots/07-admin-accepted-request.png) | Successful acceptance and audit information |
+| [Rejected request](screenshots/08-admin-rejected-request.png) | Successful rejection and audit information |
+| [Email notifications](screenshots/09-email-notification.png) | Generated acceptance and rejection notifications |
+
+Email notifications are simulated using local text files.
+No external email delivery service is required.
 
 ## 20. AI Usage
 
