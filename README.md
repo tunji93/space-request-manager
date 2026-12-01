@@ -157,14 +157,13 @@ All commands should be executed from the repository root unless otherwise stated
 
 ### 6.1 Clone the repository
 
-Clone the repository using the URL supplied with the assessment submission, then navigate into the cloned directory.
+Clone the repository and navigate into the cloned directory.
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/tunji93/mpft-clinic-space-v2.git
 cd mpft-clinic-space-v2
 ```
-
-Replace `<repository-url>` with the actual repository URL.
+The repository is private. Access must be granted before cloning.
 
 ### 6.2 Prepare the supplied assessment data
 
