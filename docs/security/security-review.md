@@ -298,3 +298,34 @@ The identified actionable findings within the assessment scope have been address
 Remaining limitations and production hardening recommendations are documented to support transparent technical evaluation and future development.
 
 The application should not be considered production-certified or ready for live NHS deployment solely on the basis of this review.
+
+## Follow-up Dependency Security Review — 1 December 2026
+
+During fresh installation verification, npm reported a critical
+command injection vulnerability affecting `cross-spawn` on Windows
+(GHSA-ghv9-86vm-4v8m).
+
+The affected package was a transitive development dependency
+introduced by ESLint. The production dependency audit reported
+no vulnerabilities.
+
+### Remediation
+
+- Updated `cross-spawn` from 7.0.6 to 7.1.2.
+- Retained the existing ESLint version.
+- Applied the compatible update using `npm audit fix` without
+  forcing breaking dependency changes.
+- Reviewed the dependency lockfile to confirm that the update
+  was limited to the affected package.
+
+### Validation
+
+- Full npm security audit: zero reported vulnerabilities.
+- Production dependency audit: zero reported vulnerabilities.
+- Frontend automated tests: 339 of 339 passed.
+- ESLint: passed.
+- Production build: passed.
+- No application source code changes were required.
+
+The remediation was validated on macOS. Windows-specific
+behaviour was not independently tested.
