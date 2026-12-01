@@ -611,6 +611,7 @@ TanStack Query manages API fetching, caching, invalidation and mutation state, r
 
 Business pages are loaded on demand to reduce the initial JavaScript bundle size. The production build output showed a reduction in the main bundle size following this change.
 
+
 ## 18. Assumptions and Known Limitations
 
 The following assumptions and scope decisions were made for this assessment:
@@ -639,15 +640,29 @@ Potential production improvements include:
 - Production security and information governance review.
 - Automated deployment, backup and recovery procedures.
 
+### Pagination and Scalability
+
+Request lists currently retrieve all relevant records and perform
+filtering and sorting on the client side. This is proportionate
+to the scope and expected data volume of the assessment.
+
+For a production environment with larger datasets, server-side
+pagination, filtering and sorting would be introduced to reduce
+database, network and browser workload.
+
 ## 19. Screenshots
 
 Application screenshots will be included in the `screenshots/` directory as part of the assessment submission.
 
 ## 20. AI Usage
 
-AI-assisted development was used during this assessment, including technical planning, implementation guidance, debugging, testing and documentation.
+AI was used as a development assistant to explore technical
+approaches, generate implementation suggestions and troubleshoot
+issues encountered during development.
 
-Further details will be provided in the dedicated AI usage documentation.
+Its output was evaluated against the project requirements, refined
+where necessary and validated through automated tests and manual
+testing.
 
 ## 21. Assessment Scope
 
