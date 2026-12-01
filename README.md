@@ -377,6 +377,22 @@ The application uses anti-forgery tokens to protect state-changing requests agai
 
 For a production NHS deployment, integration with an approved organisational identity provider, such as Microsoft Entra ID, would be preferable to locally managed assessment accounts.
 
+### Session Management
+
+Authentication is managed using ASP.NET Core Identity cookies
+with the following configuration:
+
+- Authentication ticket lifetime: 8 hours.
+- Sliding expiration: enabled.
+- Persistent login: disabled.
+- HttpOnly cookies: enabled.
+- SameSite policy: Lax.
+- Secure cookies: enforced outside the development environment.
+
+Sliding expiration allows the authentication session to be renewed
+during continued authenticated activity. Expired sessions require
+the user to authenticate again.
+
 ## 10. Application Workflows
 
 ### Requester workflow
@@ -649,6 +665,18 @@ to the scope and expected data volume of the assessment.
 For a production environment with larger datasets, server-side
 pagination, filtering and sorting would be introduced to reduce
 database, network and browser workload.
+
+### Session Lifetime
+
+The application uses an eight-hour authentication ticket lifetime
+with sliding expiration. An absolute maximum session lifetime
+has not been implemented.
+
+For production use, shorter inactivity timeouts, absolute session
+limits and centralised session management should be considered
+in accordance with the Trust's security policies.
+
+
 
 ## 19. Screenshots
 
