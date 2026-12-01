@@ -511,7 +511,16 @@ A production environment would require a controlled migration process, appropria
 
 Initial users and locations are derived from the supplied assessment workbook.
 
-The conversion utility is located at:
+Normal Development startup uses the bundled seed files:
+
+```text
+src/ClinicSpace.Api/Data/Seed/Files/locations.json
+src/ClinicSpace.Api/Data/Seed/Files/users.json
+```
+
+The original workbook and Python are not required for normal installation.
+
+The optional data conversion utility is located at:
 
 ```text
 scripts/convert_seed_data.py
@@ -520,9 +529,11 @@ scripts/convert_seed_data.py
 It generates:
 
 - Location JSON used by LocationSeeder.
-- Private user JSON used by IdentitySeeder.
+- Private user JSON that can be selected through a configuration override.
 
 DatabaseSeeder coordinates migration application and data seeding.
+
+The bundled demonstration user file is intended for Development use only. Demonstration passwords are stored in plaintext in the seed file but are hashed by ASP.NET Core Identity when accounts are created in the database.
 
 The verified assessment dataset contains:
 
@@ -557,7 +568,8 @@ Database-related security controls include:
 - Role-based access enforcement.
 - Input validation.
 - Foreign key and check constraints.
-- Exclusion of local databases and credentials from version control.
+- Exclusion of local databases and private credential files from version control.
+- A configuration safeguard restricting the bundled demonstration user file to Development.
 
 The application database does not provide an independent per-user database authorisation boundary.
 

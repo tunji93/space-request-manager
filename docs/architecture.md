@@ -320,14 +320,15 @@ The decision is persisted before notification generation. A notification failure
 
 ## 9. Database Initialisation
 
-Database initialisation uses the supplied assessment dataset.
+Database initialisation uses bundled seed files derived from the supplied assessment dataset.
 
 ```mermaid
 flowchart TD
     A[Supplied Excel Workbook]
-    B[Python Conversion Script]
-    C[Location JSON]
+    B[Optional Python Conversion Script]
+    C[Bundled Location JSON]
     D[Private User JSON]
+    J[Bundled Demonstration User JSON]
     E[DatabaseSeeder]
     F[EF Core Migrations]
     G[LocationSeeder]
@@ -341,17 +342,22 @@ flowchart TD
     E --> G
     E --> H
     C --> G
-    D --> H
+    D -. Optional configuration override .-> H
+    J --> H
     F --> I
     G --> I
     H --> I
 ```
 
-During Development startup, the application applies migrations and seeds the required locations, users and roles.
+During Development startup, the application uses the bundled seed files by default, applies migrations and seeds the required locations, users and roles.
 
 The process is repeatable for the unchanged assessment dataset.
 
-The supplied workbook and generated user credentials are excluded from version control.
+The original workbook and privately generated user files are excluded from version control.
+
+The bundled demonstration user file is included to support reproducible local assessment without requiring Python or the original workbook.
+
+A configuration safeguard prevents the bundled demonstration user file from being selected outside the Development environment.
 
 The initialisation process is intended for assessment setup rather than continuous production identity synchronisation.
 
@@ -462,11 +468,11 @@ The local regression run on 1 December 2026 recorded 531 passing automated tests
 
 ### ADR-007 — Supplied assessment data
 
-**Decision:** Generate seed files from the original assessment workbook.
+**Decision:** Generate seed files from the original assessment workbook and bundle the demonstration dataset for local assessment.
 
-**Rationale:** Preserves the supplied users and location hierarchy while keeping plaintext credentials outside version control.
+**Rationale:** Preserves the supplied users, roles and location hierarchy while reducing installation complexity and removing the dependency on the original workbook.
 
-**Trade-off:** Initial local setup requires access to the original workbook and a Python conversion dependency.
+**Trade-off:** Bundled demonstration passwords are publicly visible and must be restricted to disposable local assessment accounts. The original workbook and privately generated user files remain excluded from version control.
 
 ## 14. Production Considerations
 

@@ -4,6 +4,63 @@ A clinical space booking and request management application developed for the Mi
 
 ClinicSpace enables staff to request clinical spaces and administrators to review, accept or reject those requests through a secure, role-based web application.
 
+The GitHub repository is named `space-request-manager`, while the application is named ClinicSpace.
+
+## Quick Start
+
+### Prerequisites
+
+- .NET 10 SDK
+- Node.js 22.12 or later
+- Git
+
+Python, Docker and a separate database server are not required.
+
+### 1. Clone and install dependencies
+
+```bash
+git clone https://github.com/tunji93/space-request-manager.git
+cd space-request-manager
+
+dotnet restore ClinicSpace.sln
+npm --prefix src/ClinicSpace.Web ci
+```
+
+### 2. Start the backend
+
+```bash
+dotnet run --project src/ClinicSpace.Api
+```
+
+The SQLite database is automatically created, migrated and populated with the supplied demonstration users, roles and location hierarchy.
+
+### 3. Start the frontend
+
+Open a separate terminal from the repository root:
+
+```bash
+npm --prefix src/ClinicSpace.Web run dev
+```
+
+Open http://localhost:5173 in your browser.
+
+The backend API runs at http://localhost:5000.
+
+### 4. Demonstration accounts
+
+| Role | Email |
+|---|---|
+| Requester | riley.green@example.nhs.uk |
+| Administrator | pat.jones@example.nhs.uk |
+
+Use the corresponding demonstration passwords in `src/ClinicSpace.Api/Data/Seed/Files/users.json`.
+
+### Assessment data
+
+The supplied assessment dataset was reviewed and determined to contain dummy data for demonstration purposes. The extracted user and location data is bundled with the application to simplify assessment and ensure reproducible local setup.
+
+The original Excel workbook remains excluded from version control. The bundled demonstration accounts are intended for local development and assessment only and must not be used in production.
+
 ## 1. Features
 
 ### Requester
@@ -117,7 +174,7 @@ Further information about the application design and implementation is available
 └── README.md
 ```
 
-A local `private-data/` directory is created during setup. It is excluded from version control because it contains the supplied assessment workbook and generated user credentials.
+The bundled `locations.json` and `users.json` seed files are located in `src/ClinicSpace.Api/Data/Seed/Files/`. An optional local `private-data/` directory is excluded from version control and is used for original workbook conversion and private runtime files.
 
 ## 5. Prerequisites
 
@@ -128,7 +185,7 @@ Install the following tools before running the application:
 | .NET SDK | 10.0 |
 | Node.js | 22 LTS, version 22.12 or later |
 | npm | Compatible with the installed Node.js version |
-| Python | 3.12 recommended |
+| Python (optional data conversion only) | 3.12 recommended |
 | Git | Recent supported version |
 
 Official installation resources:
@@ -147,7 +204,7 @@ npm --version
 git --version
 ```
 
-For Python, use `python3 --version` on macOS or `py --version` on Windows.
+If performing optional workbook conversion, use `python3 --version` on macOS or `py --version` on Windows.
 
 The application does not require Docker, a separately installed database server or an SMTP server.
 
@@ -166,11 +223,11 @@ git clone https://github.com/tunji93/space-request-manager.git
 cd space-request-manager
 ```
 
-### 6.2 Prepare the supplied assessment data
+### 6.2 Prepare the supplied assessment data (optional)
 
-The application uses the users, roles and location hierarchy from the supplied assessment workbook.
+The application includes seed files derived from the supplied assessment workbook. Normal installation does not require the original workbook or Python. Skip to Section 6.5 unless you need to regenerate the seed data.
 
-The original workbook and generated plaintext credentials are intentionally excluded from version control.
+The original workbook and privately generated user files are excluded from version control. The bundled demonstration user file is provided separately for local assessment.
 
 #### macOS or Linux
 
@@ -192,7 +249,7 @@ private-data/assessment-data.xlsx
 
 The workbook should retain its original `Buildings` and `Users` worksheets and column order.
 
-### 6.3 Install the data conversion dependency
+### 6.3 Install the data conversion dependency (optional)
 
 #### macOS or Linux
 
@@ -215,7 +272,7 @@ If using another compatible Python version on Windows, adjust the version select
 
 The conversion script uses `openpyxl`, pinned to version 3.1.5.
 
-### 6.4 Generate the seed files
+### 6.4 Generate the seed files (optional)
 
 #### macOS or Linux
 
@@ -247,7 +304,26 @@ src/ClinicSpace.Api/Data/Seed/Files/locations.json
 private-data/users.json
 ```
 
-The location data is tracked in version control. The generated user file contains plaintext assessment credentials and must remain private.
+The conversion script regenerates the tracked location file and writes the generated user file to the ignored `private-data/` directory.
+
+Normal Development startup uses the bundled demonstration user file.
+
+To use a privately generated user file instead, override the configuration when starting the backend.
+
+macOS or Linux:
+
+```bash
+SeedData__UsersFilePath="../../private-data/users.json" dotnet run --project src/ClinicSpace.Api
+```
+
+Windows PowerShell:
+
+```powershell
+$env:SeedData__UsersFilePath = "../../private-data/users.json"
+dotnet run --project src/ClinicSpace.Api
+```
+
+The override does not reset passwords for existing database accounts.
 
 No additional demonstration accounts or booking records are introduced during application initialisation.
 
@@ -275,7 +351,7 @@ This installs frontend dependencies using the committed package lock file.
 
 SQLite was selected to simplify local installation and assessment evaluation.
 
-When the backend starts in the Development environment, it automatically:
+When the backend starts in the Development environment, it uses the bundled seed files by default and automatically:
 
 1. Checks that the required seed files exist.
 2. Applies pending Entity Framework Core migrations.
@@ -349,20 +425,20 @@ Both servers must remain running while using the application.
 
 | Issue | Resolution |
 |---|---|
-| User seed file not found | Prepare the workbook and execute the conversion script. |
-| Python module not found | Install the dependencies using the virtual environment's Python executable. |
+| User seed file not found | Verify that the bundled `Data/Seed/Files/users.json` exists and check any custom seed path configuration. |
+| Python module not found during optional conversion | Install the dependencies using the virtual environment's Python executable. |
 | Port 5000 already in use | Identify the process occupying port 5000. On macOS, AirPlay Receiver may reserve this port. Temporarily disable AirPlay Receiver in System Settings or configure an alternative backend port and update the Vite proxy accordingly. |
 | Port 5173 already in use | Stop the existing frontend development server or other conflicting process. |
 | Frontend cannot connect to the API | Verify that the backend is running on port 5000. |
-| Unable to sign in | Check the credentials and assigned role in the original assessment workbook. |
+| Unable to sign in | Check the bundled demonstration credentials and confirm that database seeding completed successfully. |
 
 ## 9. Authentication and Authorisation
 
 Authentication is implemented using ASP.NET Core Identity and HTTP-only authentication cookies.
 
-Use the email addresses and passwords supplied in the original assessment workbook.
+Use the demonstration email addresses and passwords in `src/ClinicSpace.Api/Data/Seed/Files/users.json`.
 
-Passwords are not reproduced in this README or committed to the repository.
+Demonstration passwords are provided in the bundled user seed file rather than reproduced in this README. Passwords are securely hashed by ASP.NET Core Identity when stored in the database.
 
 | Role | Permissions |
 |---|---|
@@ -565,7 +641,7 @@ The verification covered:
 - Requester visibility of the administrator's decision.
 - Repository cleanliness and exclusion of sensitive runtime files.
 
-All 10 end-to-end smoke tests passed, satisfying 81 acceptance criteria.
+All 10 manually executed end-to-end smoke tests passed.
 
 The installation was completed without relying on an existing database or previously installed project dependencies.
 
@@ -614,9 +690,10 @@ The application implements the following security controls:
 - Parameterised database access through Entity Framework Core.
 - Cache restrictions on sensitive API responses.
 - Centralised exception handling.
-- Exclusion of assessment credentials and local databases from version control.
+- Exclusion of private data files and local databases from version control.
+- A configuration safeguard restricting the bundled demonstration user file to the Development environment.
 
-The assessment workbook, generated user credentials, local database and simulated email outbox are not intended for inclusion in the repository.
+The original assessment workbook, privately generated user files, local database and simulated email outbox are excluded from version control. The bundled demonstration user file intentionally contains plaintext demonstration passwords to support reproducible assessment setup. Account passwords are hashed by ASP.NET Core Identity when stored in the database. These demonstration credentials must never be reused in production.
 
 The application uses HTTP for local development. A production deployment would require HTTPS and appropriate infrastructure security controls.
 
@@ -667,7 +744,7 @@ Business pages are loaded on demand to reduce the initial JavaScript bundle size
 
 The following assumptions and scope decisions were made for this assessment:
 
-- The supplied workbook is the source of application users and locations.
+- The supplied workbook is the original source of the bundled demonstration users and locations.
 - Each supplied user has an administrator or requester role.
 - Bookings are associated with buildings rather than individual clinical rooms.
 - Requests represent booking requests rather than guaranteed room reservations.

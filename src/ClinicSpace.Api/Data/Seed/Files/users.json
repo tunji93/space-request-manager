@@ -1,0 +1,86 @@
+[
+  {
+    "fullName": "Pat Jones",
+    "email": "pat.jones@example.nhs.uk",
+    "role": "Admin",
+    "password": "AdminPass!23"
+  },
+  {
+    "fullName": "Aman Singh",
+    "email": "aman.singh@example.nhs.uk",
+    "role": "Admin",
+    "password": "AdminPass!23"
+  },
+  {
+    "fullName": "Sam Taylor",
+    "email": "sam.taylor@example.nhs.uk",
+    "role": "Admin",
+    "password": "AdminPass!23"
+  },
+  {
+    "fullName": "Jordan Brown",
+    "email": "jordan.brown@example.nhs.uk",
+    "role": "Admin",
+    "password": "AdminPass!23"
+  },
+  {
+    "fullName": "Riley Green",
+    "email": "riley.green@example.nhs.uk",
+    "role": "Requester",
+    "password": "Password123!"
+  },
+  {
+    "fullName": "Alex Evans",
+    "email": "alex.evans@example.nhs.uk",
+    "role": "Requester",
+    "password": "Password123!"
+  },
+  {
+    "fullName": "Morgan Wood",
+    "email": "morgan.wood@example.nhs.uk",
+    "role": "Requester",
+    "password": "Password123!"
+  },
+  {
+    "fullName": "Sara Khan",
+    "email": "sara.khan@example.nhs.uk",
+    "role": "Requester",
+    "password": "Password123!"
+  },
+  {
+    "fullName": "Jamie Clarke",
+    "email": "jamie.clarke@example.nhs.uk",
+    "role": "Requester",
+    "password": "Password123!"
+  },
+  {
+    "fullName": "Lee Wilson",
+    "email": "lee.wilson@example.nhs.uk",
+    "role": "Requester",
+    "password": "Password123!"
+  },
+  {
+    "fullName": "Casey Hughes",
+    "email": "casey.hughes@example.nhs.uk",
+    "role": "Requester",
+    "password": "Password123!"
+  },
+  {
+    "fullName": "Taylor Patel",
+    "email": "taylor.patel@example.nhs.uk",
+    "role": "Requester",
+    "password": "Password123!"
+  },
+  {
+    "fullName": "Drew Cooper",
+    "email": "drew.cooper@example.nhs.uk",
+    "role": "Requester",
+    "password": "Password123!"
+  },
+  {
+    "fullName": "Kai Morris",
+    "email": "kai.morris@example.nhs.uk",
+    "role": "Requester",
+    "password": "Password123!"
+  }
+]

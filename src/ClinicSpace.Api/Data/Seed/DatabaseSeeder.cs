@@ -48,6 +48,21 @@ public sealed class DatabaseSeeder
             configuredUsersPath,
             _environment.ContentRootPath);
 
+        var demoUsersPath = Path.GetFullPath(
+            "Data/Seed/Files/users.json",
+            _environment.ContentRootPath);
+
+        if (!_environment.IsDevelopment() &&
+            string.Equals(
+                usersPath,
+                demoUsersPath,
+                StringComparison.OrdinalIgnoreCase))
+        {
+            throw new InvalidOperationException(
+                "Bundled demonstration accounts may only " +
+                "be seeded in the Development environment.");
+        }
+
         if (!File.Exists(locationsPath))
         {
             throw new FileNotFoundException(

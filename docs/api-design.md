@@ -132,8 +132,8 @@ A valid anti-forgery token is required even though the endpoint permits anonymou
 
 ```json
 {
-  "email": "<email-from-assessment-workbook>",
-  "password": "<password-from-assessment-workbook>"
+  "email": "<email-from-demonstration-user-file>",
+  "password": "<password-from-demonstration-user-file>"
 }
 ```
 

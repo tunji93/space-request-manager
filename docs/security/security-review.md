@@ -194,15 +194,23 @@ The simulated notification mechanism is not a production email delivery system.
 
 The repository excludes sensitive local files through Git ignore rules, including:
 
-- Supplied user credential files.
+- Privately generated user credential files.
 - Original assessment workbook stored in the private-data directory.
 - Local database files.
 - Local environment configuration.
 - Generated email notification files.
 
+The bundled demonstration user file is an intentional exception to the exclusion of credential files. It contains disposable assessment credentials and is included to simplify reproducible local installation.
+
+The application includes a configuration safeguard that rejects selection of the bundled demonstration user file outside Development.
+
+This safeguard is not a comprehensive production security boundary. It does not remove previously seeded accounts or detect copies of the demonstration file stored at alternative paths.
+
+Demonstration accounts and passwords must not be reused in production.
+
 The reviewed database connection configuration does not contain embedded database credentials.
 
-Preliminary checks of tracked files and Git history did not identify credentials matching the selected secret patterns.
+Preliminary checks of tracked files and Git history, performed before the demonstration user file was bundled, did not identify credentials matching the selected secret patterns.
 
 These checks were limited in scope and should not be considered an exhaustive secret-scanning exercise.
 
