@@ -555,7 +555,13 @@ No external email delivery service is required.
 
 ## 18. AI Usage
 
-AI was used as a development assistant to explore technical approaches, generate implementation suggestions, troubleshoot issues encountered during development, and assist with structuring and formatting the project documentation. Its output was evaluated against the project requirements, reviewed and refined where necessary, with implementation changes validated through automated tests and manual testing.
+ChatGPT was used as an AI-assisted development tool for code suggestions, exploring technical approaches, researching best practices, troubleshooting development issues and assisting with technical documentation.
+
+I retained ownership of the application and responsibility for its architectural, implementation and design decisions, including the data model and the selection of SQLite for this assessment.
+
+AI-generated suggestions were reviewed, adapted where necessary and validated through automated testing and manual testing of the main user journeys.
+
+I take responsibility for the submitted solution and am prepared to explain its implementation, architectural decisions and technical trade-offs.
 
 ## 19. Assessment Scope
 

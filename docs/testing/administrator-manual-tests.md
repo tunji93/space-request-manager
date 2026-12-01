@@ -189,7 +189,7 @@ warning. Bundle optimisation remains a separate task.
 - A transactional outbox and background worker would
   improve notification reliability in production.
 - Comprehensive accessibility auditing remains outstanding.
-- Automated regression tests remain outstanding.
+- Automated regression tests are implemented; automated end-to-end browser testing remains a future improvement.
 
 ## 12. Conclusion
 
@@ -200,6 +200,4 @@ Manual testing verified role-based access, decision
 persistence, duplicate submission protection, stale decision
 handling, network recovery and notification failure handling.
 
-The administrator frontend is ready for the next development
-phase, subject to the outstanding automated testing,
-security review and performance optimisation activities.
+Manual testing, automated test suites and the documented security review together provide evidence of functional correctness, access control, decision persistence and error-handling behaviour.

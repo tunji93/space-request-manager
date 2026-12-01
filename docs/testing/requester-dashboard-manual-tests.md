@@ -23,7 +23,7 @@
 | DASH-009 | Clear filters | Pass |
 | DASH-010 | Refresh booking data | Pass |
 | DASH-011 | Empty dashboard and requester data isolation | Pass |
-| DASH-012 | API failure handling and recovery | Pass, subject to final isolated recovery confirmation |
+| DASH-012 | API failure handling and recovery | Backend outage handling verified; isolated booking endpoint recovery not fully confirmed. |
 
 ## Observations
 

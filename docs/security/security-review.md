@@ -210,9 +210,9 @@ Demonstration accounts and passwords must not be reused in production.
 
 The reviewed database connection configuration does not contain embedded database credentials.
 
-Preliminary checks of tracked files and Git history, performed before the demonstration user file was bundled, did not identify credentials matching the selected secret patterns.
+Preliminary checks of tracked files and Git history did not identify credentials matching the selected secret patterns. The disposable demonstration user file was subsequently added intentionally to support reproducible assessment setup.
 
-These checks were limited in scope and should not be considered an exhaustive secret-scanning exercise.
+These checks were limited in scope and do not constitute a comprehensive secret-scanning exercise.
 
 Synthetic credentials used by automated tests are separate from supplied assessment user credentials.
 
