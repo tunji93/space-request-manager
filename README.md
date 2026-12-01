@@ -165,7 +165,6 @@ Clone the repository and navigate into the cloned directory.
 git clone https://github.com/tunji93/space-request-manager.git
 cd space-request-manager
 ```
-The repository is private. Access must be granted before cloning.
 
 ### 6.2 Prepare the supplied assessment data
 
