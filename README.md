@@ -584,7 +584,19 @@ The backend job restores dependencies, builds the solution and runs automated te
 
 The frontend job installs dependencies, runs lint checks, executes automated tests and builds the application.
 
-The equivalent commands have been successfully executed locally. Remote workflow execution remains to be verified.
+The equivalent commands have been successfully executed locally.
+
+The GitHub Actions workflow was successfully verified on 1 December 2026 using a GitHub-hosted Linux runner.
+
+- Backend unit tests: 19/19 passed.
+- Backend integration tests: 173/173 passed.
+- Frontend tests: 339/339 passed across 14 test files.
+- Backend build, frontend linting and production build completed successfully.
+- Total automated tests: 531 passed, 0 failed.
+
+The initial workflow completed in 2 minutes and 13 seconds.
+
+Non-blocking warnings were observed relating to the GitHub Actions Node.js runtime deprecation and ASP.NET Core Data Protection key encryption in the testing environment. These should be addressed as part of future CI maintenance and production security configuration.
 
 ## 16. Security Considerations
 
